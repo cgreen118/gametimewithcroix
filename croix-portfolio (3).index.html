@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameTime with Croix — Croix Green, Sports Journalist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Source+Serif+Pro:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F3EC; --ink:#15181B; --green:#0E4429; --green-deep:#0A331F;
+    --amber:#E2A238; --red:#C1442E; --blue:#3A5A8C; --line:#D8D2C2; --card:#FFFFFF;
+    --muted:#6B6459;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Source Serif Pro',Georgia,serif;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.display{font-family:'Archivo Black','Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0;}
+  .label{font-family:'Inter',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  nav{border-bottom:3px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:20;}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand .dot{width:10px;height:10px;background:var(--red);border-radius:50%;flex:none;}
+  .brand-name{font-size:18px;letter-spacing:.02em;}
+  .navlinks{font-family:'Inter',Arial,sans-serif;font-size:13px;font-weight:600;display:flex;gap:24px;}
+  .navlinks a{color:var(--ink);text-decoration:none;}
+  .navlinks a:hover{color:var(--green);}
+
+  header.hero{background:var(--green);color:var(--paper);padding:56px 0 0;position:relative;overflow:hidden;}
+  .hero .wrap{display:block;}
+  .hero-eyebrow{color:var(--amber);margin-bottom:12px;}
+  .hero h1{font-size:46px;line-height:1.0;color:var(--paper);}
+  .hero h1 span{color:var(--amber);}
+  .hero p.sub{font-family:'Inter',Arial,sans-serif;font-weight:400;font-size:15.5px;line-height:1.6;color:#E7E2D3;max-width:680px;margin-top:18px;}
+  .hero-cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;font-family:'Inter',Arial,sans-serif;}
+  .btn{display:inline-block;padding:10px 18px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-decoration:none;text-transform:uppercase;border:2px solid var(--paper);}
+  .btn.solid{background:var(--amber);color:var(--ink);border-color:var(--amber);}
+  .btn.ghost{color:var(--paper);}
+
+  .ticker{margin-top:40px;background:var(--green-deep);border-top:1px solid #1B5A3D;}
+  .ticker .wrap{display:grid;grid-template-columns:repeat(4,1fr);font-family:'Inter',Arial,sans-serif;padding-left:24px;padding-right:24px;}
+  .tick-item{padding:16px 18px;border-right:1px solid #1B5A3D;}
+  .tick-item:last-child{border-right:none;}
+  .tick-num{font-family:'Archivo Black',sans-serif;color:var(--amber);font-size:23px;line-height:1;}
+  .tick-label{color:#9FB8AA;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;margin-top:5px;}
+
+  .section{padding:56px 0;}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:30px;flex-wrap:wrap;gap:8px;}
+  .section-head h2{font-size:25px;}
+  .section-head .label{color:var(--red);}
+  .section-note{font-family:'Inter',Arial,sans-serif;font-size:13px;color:var(--muted);margin-top:-18px;margin-bottom:28px;}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s ease, box-shadow .15s ease;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(21,24,27,.08);}
+  .card-media{height:120px;background:repeating-linear-gradient(135deg,#EDE8DA,#EDE8DA 10px,#E4DECC 10px,#E4DECC 20px);position:relative;border-bottom:1px solid var(--line);}
+  .tag{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--paper);font-family:'Inter',Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:5px 9px;}
+  .tag.write{background:var(--green);} .tag.video{background:var(--blue);} .tag.live{background:var(--red);} .tag.analysis{background:#7A5C3E;}
+  .card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .outlet{font-family:'Inter',Arial,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);}
+  .card h3{font-family:'Source Serif Pro',Georgia,serif;text-transform:none;font-weight:700;font-size:16.5px;line-height:1.28;letter-spacing:0;}
+  .card p{font-family:'Inter',Arial,sans-serif;font-size:12.5px;line-height:1.5;color:#4B4B47;margin:0;flex:1;}
+  .card-foot{font-family:'Inter',Arial,sans-serif;font-size:10.5px;color:#8B8477;display:flex;justify-content:space-between;padding-top:6px;border-top:1px dashed var(--line);}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;font-family:'Inter',Arial,sans-serif;}
+  .tab{padding:8px 15px;border:2px solid var(--ink);background:transparent;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;color:var(--ink);}
+  .tab.active{background:var(--ink);color:var(--paper);}
+
+  .archive-list{display:flex;flex-direction:column;}
+  .row{display:grid;grid-template-columns:90px 1fr auto;gap:16px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;font-family:'Inter',Arial,sans-serif;}
+  .row:hover{background:#EFEAD9;}
+  .row-tag{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;padding:4px 7px;text-align:center;background:var(--green);}
+  .row-tag.football{background:var(--blue);} .row-tag.hoops{background:var(--red);} .row-tag.profile{background:#7A5C3E;} .row-tag.video{background:var(--amber);color:var(--ink);}
+  .row-main{min-width:0;}
+  .row-title{font-family:'Source Serif Pro',Georgia,serif;font-size:15px;font-weight:700;line-height:1.3;}
+  .row-outlet{font-size:11px;color:var(--muted);margin-top:2px;}
+  .row-date{font-size:11px;color:var(--muted);white-space:nowrap;}
+
+  .broadcast-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .video-embed{border:1px solid var(--line);background:var(--card);}
+  .video-embed iframe{width:100%;aspect-ratio:16/9;display:block;border:none;}
+  .video-embed .card-body{padding:16px;}
+
+  footer{background:var(--ink);color:#B9B4A6;padding:32px 0;font-family:'Inter',Arial,sans-serif;font-size:12px;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  footer a{color:var(--amber);text-decoration:none;}
+
+  .resume-grid{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:start;}
+  .resume-card{background:var(--card);border:1px solid var(--line);padding:28px 30px;}
+  .resume-card h3.rc-title{font-size:14px;letter-spacing:.06em;color:var(--red);margin-bottom:14px;}
+  .rc-block{margin-bottom:22px;}
+  .rc-block:last-child{margin-bottom:0;}
+  .rc-role{font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:14px;color:var(--ink);}
+  .rc-org{font-family:'Source Serif Pro',Georgia,serif;font-weight:700;font-size:14.5px;color:var(--green);}
+  .rc-dates{font-family:'Inter',Arial,sans-serif;font-size:11px;color:var(--muted);letter-spacing:.03em;margin-top:1px;margin-bottom:8px;}
+  .rc-bullets{margin:0;padding-left:18px;font-family:'Inter',Arial,sans-serif;font-size:12.5px;line-height:1.55;color:#3E3B34;}
+  .rc-bullets li{margin-bottom:5px;}
+  .rc-skills{display:flex;flex-wrap:wrap;gap:8px;}
+  .rc-skill{font-family:'Inter',Arial,sans-serif;font-size:11px;font-weight:600;background:#EFEAD9;border:1px solid var(--line);padding:6px 10px;color:var(--ink);}
+  .contact-card{background:var(--green);color:var(--paper);padding:28px 26px;}
+  .contact-card h3.rc-title{color:var(--amber);}
+  .contact-list{list-style:none;margin:0 0 22px;padding:0;font-family:'Inter',Arial,sans-serif;font-size:13.5px;}
+  .contact-list li{padding:10px 0;border-bottom:1px solid #1B5A3D;}
+  .contact-list a{color:var(--paper);text-decoration:none;font-weight:600;}
+  .contact-list a:hover{color:var(--amber);}
+  .contact-list .c-label{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9FB8AA;margin-bottom:3px;}
+  .btn-download{display:block;text-align:center;background:var(--amber);color:var(--ink);font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;padding:12px 16px;text-decoration:none;}
+  @media (max-width:760px){ .resume-grid{grid-template-columns:1fr;} }
+
+  @media (max-width:760px){
+    .hero .wrap{grid-template-columns:1fr;} .hero h1{font-size:34px;}
+    .ticker .wrap{grid-template-columns:repeat(2,1fr);} .tick-item:nth-child(2){border-right:none;}
+    .grid{grid-template-columns:1fr;} .navlinks{display:none;}
+    .broadcast-grid{grid-template-columns:1fr;}
+    .row{grid-template-columns:60px 1fr;} .row-date{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <div class="dot"></div>
+      <div class="brand-name display">GameTime <span style="color:var(--green)">w/</span> Croix</div>
+    </div>
+    <div class="navlinks">
+      <a href="#featured">Featured</a>
+      <a href="#archive">Archive</a>
+      <a href="#broadcast">Broadcast</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="label hero-eyebrow">Sports Journalist · East Lansing, MI</div>
+      <h1>Croix Green<br>calls the <span>play&#8209;by&#8209;play.</span></h1>
+      <p class="sub">MSU Sports Journalism grad (May 2026) covering Big Ten soccer, football, and Olympic sports — reporting for The State News, WKAR, and MSU's School of Journalism, broadcasting play-by-play for Big Ten Plus, and producing content as Communications Intern for AFC Ann Arbor (USL2/USLW). Also a weekly writing contributor covering Manchester City for Fansided's Man City Square.</p>
+      <div class="hero-cta">
+        <a class="btn solid" href="#featured">See Featured Work</a>
+        <a class="btn ghost" href="#contact">Resume &amp; Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="wrap">
+      <div class="tick-item"><div class="tick-num">40+</div><div class="tick-label">Published Bylines</div></div>
+      <div class="tick-item"><div class="tick-num">B1G+</div><div class="tick-label">Live Play-by-Play</div></div>
+      <div class="tick-item"><div class="tick-num">4</div><div class="tick-label">Newsrooms</div></div>
+      <div class="tick-item"><div class="tick-num">USL</div><div class="tick-label">Comms Intern, AFC A2</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="featured">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Featured Work</h2>
+      <div class="label">6 hand-picked pieces</div>
+    </div>
+    <div class="section-note">A cross-section of formats — deadline reporting, enterprise writing, on-air work, profiles, and analysis — pulled from the full archive below.</div>
+    <div class="grid">
+
+      <a class="card" href="https://www.wkar.org/wkar-news/2026-05-07/rockford-high-school-brothers-jake-and-josh-bascom-fulfill-dream-of-playing-together-capturing-state-basketball-title" target="_blank">
+        <div class="card-media"><span class="tag write">Profile</span></div>
+        <div class="card-body">
+          <div class="outlet">WKAR</div>
+          <h3>Rockford brothers Jake and Josh Bascom capture state basketball title together</h3>
+          <p>Human-interest sports feature built on interviews — the kind of story that needs real access.</p>
+          <div class="card-foot"><span>May 2026</span><span>Read →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="https://new.statenews.com/article/16cd92a0-f7ac-42dc-a32e-2367749c4149" target="_blank">
+        <div class="card-media"><span class="tag write">News</span></div>
+        <div class="card-body">
+          <div class="outlet">The State News</div>
+          <h3>Michigan State football faces three-year probation for recruiting violations</h3>
+          <p>Hard-news reporting on a major NCAA compliance story affecting the program.</p>
+          <div class="card-foot"><span>2026</span><span>Read →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="https://www.wkar.org/wkar-news/2026-05-18/michigan-state-turfgrass-management-program-fuels-fields-for-fifa-2026-world-cup" target="_blank">
+        <div class="card-media"><span class="tag write">Feature</span></div>
+        <div class="card-body">
+          <div class="outlet">WKAR</div>
+          <h3>MSU turfgrass management program fuels fields for FIFA 2026 World Cup</h3>
+          <p>A behind-the-scenes angle connecting MSU research to the World Cup — creative story sourcing.</p>
+          <div class="card-foot"><span>May 2026</span><span>Read →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="https://news.jrn.msu.edu/2025/10/msu-football-falls-to-rival-michigan-31-20/" target="_blank">
+        <div class="card-media"><span class="tag write">Game Story</span></div>
+        <div class="card-body">
+          <div class="outlet">MSU J-School News</div>
+          <h3>MSU football falls to rival Michigan, 31-20</h3>
+          <p>Deadline gameday reporting on the MSU-Michigan rivalry game.</p>
+          <div class="card-foot"><span>Oct 2025</span><span>Read →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="https://statenews.com/article/2025/12/the-struggles-behind-jonathan-smiths-tenure-at-msu" target="_blank">
+        <div class="card-media"><span class="tag analysis">Enterprise</span></div>
+        <div class="card-body">
+          <div class="outlet">The State News</div>
+          <h3>The struggles behind Jonathan Smith's tenure at MSU</h3>
+          <p>A longer-form, reported look at a program under pressure — goes beyond the box score.</p>
+          <div class="card-foot"><span>Dec 2025</span><span>Read →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="https://statenews.com/article/2025/12/msu-receives-record-breaking-401-million-commitment?ct=content_open&cv=cbox_latest" target="_blank">
+        <div class="card-media"><span class="tag write">News</span></div>
+        <div class="card-body">
+          <div class="outlet">The State News</div>
+          <h3>MSU receives record-breaking $401 million commitment</h3>
+          <p>Breaking-news coverage of the largest philanthropic gift in MSU athletics history.</p>
+          <div class="card-foot"><span>Dec 2025</span><span>Read →</span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="archive" style="background:#EFEAD9;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Full Archive</h2>
+      <div class="label" id="count-label">40+ pieces</div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="soccer">Soccer</button>
+      <button class="tab" data-cat="football">Football</button>
+      <button class="tab" data-cat="other">Basketball &amp; Other Sports</button>
+      <button class="tab" data-cat="profile">WKAR Profiles</button>
+    </div>
+    <div class="archive-list" id="archive-list"></div>
+  </div>
+</section>
+
+<section class="section" id="broadcast">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Broadcast &amp; Video</h2>
+      <div class="label">On-air &amp; production</div>
+    </div>
+    <div class="broadcast-grid">
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/YdKiQPEZhvA?wmode=opaque" title="Spartan Sports Report" allowfullscreen></iframe>
+        <div class="card-body">
+          <div class="outlet">Spartan Sports Report</div>
+          <h3 style="font-size:16px;">Anchor &amp; script writer — weekly MSU sports show</h3>
+          <p style="font-family:'Inter',Arial,sans-serif;font-size:12.5px;color:#4B4B47;">Studio anchoring and script writing for a student-led weekly broadcast covering all MSU sports.</p>
+        </div>
+      </div>
+      <div class="video-embed">
+        <div class="card-media" style="height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;">
+          <a href="https://www.instagram.com/p/DQCH4n9DZ23/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" style="font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:13px;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--amber);">▶ Watch on Instagram</a>
+        </div>
+        <div class="card-body">
+          <div class="outlet">Big Ten Plus</div>
+          <h3 style="font-size:16px;">Live play-by-play clip — MSU Women's Soccer</h3>
+          <p style="font-family:'Inter',Arial,sans-serif;font-size:12.5px;color:#4B4B47;">Solo play-by-play broadcast for a live Big Ten women's soccer match — a career highlight from his time at MSU.</p>
+        </div>
+      </div>
+    </div>
+    <div class="section-note" style="margin-top:24px;">Also produces game recaps and social graphics as Communications Intern for AFC Ann Arbor (USL2/USLW) — follow more on Instagram <a href="https://www.instagram.com/croix.green.reports/" target="_blank" style="color:var(--green);font-weight:600;">@croix.green.reports</a>.</div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="background:#EFEAD9;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Resume &amp; Contact</h2>
+      <div class="label">Soccer Communications</div>
+    </div>
+    <div class="section-note">MSU journalism grad seeking an entry-level soccer communications role — match-day coordination, live-stats reporting, and content production.</div>
+
+    <div class="resume-grid">
+      <div class="resume-card">
+
+        <div class="rc-block">
+          <h3 class="rc-title">Education</h3>
+          <div class="rc-role">Bachelor of Arts in Journalism, Concentration in Sports Journalism</div>
+          <div class="rc-org">Michigan State University</div>
+          <div class="rc-dates">August 2022 – May 2026</div>
+        </div>
+
+        <div class="rc-block">
+          <h3 class="rc-title">Experience</h3>
+
+          <div style="margin-bottom:16px;">
+            <div class="rc-role">Communications, Media, and SID Intern</div>
+            <div class="rc-org">AFC Ann Arbor</div>
+            <div class="rc-dates">March 2026 – July 2026</div>
+            <ul class="rc-bullets">
+              <li>Executed Media Day operations with zero scheduling conflicts, coordinating press access, credentialing, and logistics for a 10-person intern/staff team</li>
+              <li>Tracked and reported live match statistics for 22 matches, feeding real-time updates to club channels</li>
+              <li>Delivered postgame recaps and stats summaries within two hours of final whistle via player interviews and match data</li>
+              <li>Ran team social media coverage, growing engagement and followers through real-time posts, graphics, and highlight content</li>
+            </ul>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div class="rc-role">Writing Contributor</div>
+            <div class="rc-org">Man City Square, FanSided</div>
+            <div class="rc-dates">June 2026 – Present</div>
+            <ul class="rc-bullets">
+              <li>Broke Manchester City transfer and match news by monitoring live sources and publishing real-time alerts via CMS</li>
+              <li>Grew article readership by writing digital-first headlines and tactical match breakdowns under same-day deadlines</li>
+              <li>Improved editorial accuracy across published pieces (zero correction requests) through fact-checking protocols</li>
+            </ul>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div class="rc-role">Men's Soccer Beat Reporter / General Assignment Sports Reporter</div>
+            <div class="rc-org">The State News</div>
+            <div class="rc-dates">August 2025 – May 2026</div>
+            <ul class="rc-bullets">
+              <li>Published 40+ breaking news and feature articles on tight deadlines, making fast editorial calls under live pressure</li>
+              <li>Grew Instagram engagement with weekly MSU athletics recap content optimized for social shareability</li>
+              <li>Built professional relationships with coaches and players as the soccer beat reporter through consistent, trusted access</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="rc-role">Contributor</div>
+            <div class="rc-org">Spartan Sports Report</div>
+            <div class="rc-dates">January 2024 – May 2026</div>
+            <ul class="rc-bullets">
+              <li>Delivered live play-by-play commentary and real-time statistical analysis for an NCAA Division I MSU Women's Soccer broadcast on Big Ten Plus</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rc-block">
+          <h3 class="rc-title">Skills</h3>
+          <div class="rc-skills">
+            <span class="rc-skill">Live Match Stats Tracking</span>
+            <span class="rc-skill">Media Credentialing</span>
+            <span class="rc-skill">Press Box Coordination</span>
+            <span class="rc-skill">Digital Publishing / CMS</span>
+            <span class="rc-skill">Email Marketing Tools</span>
+            <span class="rc-skill">Spreadsheets</span>
+            <span class="rc-skill">Photo/Video Archiving</span>
+            <span class="rc-skill">Broadcast Commentary (Big Ten Plus)</span>
+            <span class="rc-skill">Real-Time Reporting</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contact-card">
+        <h3 class="rc-title">Get In Touch</h3>
+        <ul class="contact-list">
+          <li>
+            <span class="c-label">Email</span>
+            <a href="mailto:croix.c.green2004@gmail.com">croix.c.green2004@gmail.com</a>
+          </li>
+          <li>
+            <span class="c-label">Phone</span>
+            <a href="tel:+17202357422">(720) 235-7422</a>
+          </li>
+          <li>
+            <span class="c-label">Location</span>
+            East Lansing, MI
+          </li>
+          <li>
+            <span class="c-label">Instagram</span>
+            <a href="https://www.instagram.com/croix.green.reports/" target="_blank">@croix.green.reports</a>
+          </li>
+          <li>
+            <span class="c-label">LinkedIn</span>
+            <a href="#">Add your LinkedIn URL</a>
+          </li>
+        </ul>
+        <a class="btn-download" href="#" target="_blank">Download Resume (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Croix Green — GameTime with Croix · East Lansing, MI</span>
+    <span>
+      <a href="https://www.instagram.com/croix.green.reports/" target="_blank">Instagram</a> &nbsp;·&nbsp;
+      <a href="mailto:croix.c.green2004@gmail.com">Email</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+const items = [
+  // SOCCER
+  {cat:'soccer', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU outlasts Oakland 3-2 in home thriller", url:"https://statenews.com/article/2025/09/msu-outlasts-oakland-3-2-in-home-thriller?ct=content_open&cv=cbox_latest", date:"Sept 2025"},
+  {cat:'soccer', tag:'write', label:'Game Story', outlet:'The State News', title:"Spartans open Big Ten play with a 2-1 road loss to Washington", url:"https://statenews.com/article/2025/09/spartans-mens-soccer-opens-big-ten-play-with-a-2-1-loss-on-the-road-against-washington?ct=content_open&cv=cbox_latest", date:"Sept 2025"},
+  {cat:'soccer', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU men's soccer remains winless in Big Ten after 3-2 defeat", url:"https://statenews.com/article/2025/09/msu-mens-soccer-remains-winless-in-big-ten-after-3-2-defeat?ct=content_open&cv=cbox_featured", date:"Sept 2025"},
+  {cat:'soccer', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU women's soccer scores dominant 4-0 win over defending Big Ten champs", url:"https://statenews.com/article/2025/09/msu-women-s-soccer-with-a-dominant-4-0-victory-over-defending-big-ten-champions?ct=content_open&cv=cbox_latest", date:"Sept 2025"},
+  {cat:'soccer', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU men's soccer upsets No. 3 Indiana for first Big Ten win", url:"https://statenews.com/article/2025/09/spartans-upset-no3-indiana-for-first-big-ten-win?ct=content_open&cv=cbox_latest", date:"Sept 2025"},
+  {cat:'soccer', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU men's soccer keeps Big Bear trophy, defeats No. 5 Michigan", url:"https://statenews.com/article/2025/09/msu-men-s-soccer-keeps-big-bear-trophy-in-east-lansing-defeating-rivals-no-5-michigan?ct=content_open&cv=cbox_latest", date:"Sept 2025"},
+  {cat:'soccer', tag:'write', label:'Feature', outlet:'The State News', title:"Zac Kelly and Peter Soudan receive Big Ten honors", url:"https://statenews.com/article/2025/10/zac-kelly-and-peter-soudan-receive-big-ten-honors-for-msu-men-s-soccer?ct=content_open&cv=cbox_latest", date:"Oct 2025"},
+  {cat:'soccer', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU men's soccer falls 2-1 to Penn State on annual Pink Game", url:"https://statenews.com/article/2025/10/msu-men-s-soccer-falls-2-1-to-penn-state-on-annual-pink-game?ct=content_open&cv=cbox_latest", date:"Oct 2025"},
+  {cat:'soccer', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU men's soccer loses in final non-conference matchup", url:"https://statenews.com/article/2025/10/msu-men-s-soccer-defeated-in-final-non-conference-matchup?ct=content_open&cv=cbox_latest", date:"Oct 2025"},
+  {cat:'soccer', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU men's soccer defeated in valiant effort against No. 1 Maryland", url:"https://statenews.com/article/2025/11/msu-men-s-soccer-defeated-in-valiant-effort-against-no-1-maryland?ct=content_open&cv=cbox_latest", date:"Nov 2025"},
+  {cat:'soccer', tag:'write', label:'Feature', outlet:'The State News', title:"Peter Soudan receives Big Ten Freshman of the Year", url:"https://statenews.com/article/2025/11/peter-soudan-receives-big-ten-freshman-of-the-year?ct=content_open&cv=cbox_latest", date:"Nov 2025"},
+  {cat:'soccer', tag:'write', label:'Game Story', outlet:"MSU J-School News", title:"MSU women's soccer starts NCAA tournament with 4-1 win over Milwaukee", url:"https://news.jrn.msu.edu/2025/11/msu-womens-soccer-starts-ncaa-tournament-with-comfortable-4-1-victory-over-milwaukee/", date:"Nov 2025"},
+  {cat:'soccer', tag:'write', label:'Game Story', outlet:"MSU J-School News", title:"MSU women's soccer advances to third straight Sweet 16, beats Wake Forest 1-0", url:"https://news.jrn.msu.edu/2025/11/msu-womens-soccer-advances-to-third-straight-sweet-16-in-1-0-victory-of-wake-forest/", date:"Nov 2025"},
+  {cat:'soccer', tag:'write', label:'Game Story', outlet:"MSU J-School News", title:"MSU women's soccer advances to first-ever Elite Eight, beats Colorado 2-1", url:"https://news.jrn.msu.edu/2025/11/msu-womens-soccer-advances-to-first-ever-elite-eight-with-2-1-win-over-colorado/", date:"Nov 2025"},
+  {cat:'soccer', tag:'write', label:'Feature', outlet:'WKAR', title:"MSU turfgrass management program fuels fields for FIFA 2026 World Cup", url:"https://www.wkar.org/wkar-news/2026-05-18/michigan-state-turfgrass-management-program-fuels-fields-for-fifa-2026-world-cup", date:"May 2026"},
+  {cat:'soccer', tag:'write', label:'Preview', outlet:'GameTime with Croix', title:"What to Expect for Michigan State Men's Soccer's Upcoming Season", url:"https://gametimewithcroix.weebly.com/what-to-expect-for-michigan-state-menrsquos-soccer-upcoming-season.html", date:"2025"},
+  {cat:'soccer', tag:'write', label:'Game Story', outlet:'GameTime with Croix', title:"MSU vs. Bowling Green Spring League Game Story", url:"https://gametimewithcroix.weebly.com/msu-vs-bowling-green-game-story/msu-vs-bowling-green-game-story", date:"2026"},
+  {cat:'soccer', tag:'write', label:'Recap', outlet:'AFC Ann Arbor', title:"AFC Ann Arbor women drop season opener against rivals Detroit City FC, 2-1", url:"https://www.afcannarbor.com/news/match-recap-afc-ann-arbor-women-drop-season-opener-against-rivals-detroit-city-fc-2-1", date:"2026"},
+  {cat:'soccer', tag:'analysis', label:'Column', outlet:'GameTime with Croix', title:"A Rocky Start to the Rapids Season (and I'm Not Talking About the Mountains)", url:"https://gametimewithcroix.weebly.com/a-rocky-start-to-the-rapids-season-and-irsquom-not-talking-about-the-mountains.html", date:"2026"},
+  {cat:'soccer', tag:'analysis', label:'Analysis', outlet:'Fansided · Man City Square', title:"Manchester City set to complete record £116M transfer for Elliot Anderson", url:"https://mancitysquare.com/manchester-city-set-to-complete-record-116-million-transfer-for-elliot-anderson-01kw86x6txqc", date:"2026"},
+
+  // FOOTBALL
+  {cat:'football', tag:'write', label:'Game Story', outlet:'MSU J-School News', title:"MSU football falls to rival Michigan, 31-20", url:"https://news.jrn.msu.edu/2025/10/msu-football-falls-to-rival-michigan-31-20/", date:"Oct 2025"},
+  {cat:'football', tag:'analysis', label:'Enterprise', outlet:'The State News', title:"The struggles behind Jonathan Smith's tenure at MSU", url:"https://statenews.com/article/2025/12/the-struggles-behind-jonathan-smiths-tenure-at-msu", date:"Dec 2025"},
+  {cat:'football', tag:'write', label:'News', outlet:'The State News', title:"Michigan State football faces three-year probation for recruiting violations", url:"https://new.statenews.com/article/16cd92a0-f7ac-42dc-a32e-2367749c4149", date:"2026"},
+  {cat:'football', tag:'write', label:'News', outlet:'The State News', title:"MSU receives record-breaking $401 million commitment", url:"https://statenews.com/article/2025/12/msu-receives-record-breaking-401-million-commitment?ct=content_open&cv=cbox_latest", date:"Dec 2025"},
+  {cat:'football', tag:'write', label:'Feature', outlet:'The State News', title:"Carl Banks keeps the Michigan rivalry spirit alive", url:"https://new.statenews.com/article/154b84f1-4305-4f61-a647-e37f515c4c46", date:"2026"},
+  {cat:'football', tag:'write', label:'News', outlet:'The State News', title:"Spartans put talent on display at MSU Pro Day", url:"https://new.statenews.com/article/ea579f96-d23c-4587-bed3-d2a2e3cbd228", date:"2026"},
+  {cat:'football', tag:'write', label:'Feature', outlet:'The State News', title:"Ryan Eckley leans on ex-MSU punter Bryce Baringer through NFL Draft", url:"https://statenews.com/article/2026/04/ryan-eckley-leans-on-ex-msu-punter-bryce-baringer-through-nfl-draft?ct=content_open&cv=cbox_featured", date:"Apr 2026"},
+  {cat:'football', tag:'write', label:'Feature', outlet:'The State News', title:"Two former Spartans take the stage in the Super Bowl", url:"https://statenews.com/article/2026/02/two-former-spartans-take-stage-in-super-bowl", date:"Feb 2026"},
+
+  // OTHER SPORTS / MORE ARTICLES
+  {cat:'other', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU men's basketball starts season off with ugly win", url:"https://new.statenews.com/article/47662ae1-f54b-4d5b-a802-ed69d8ed1aa1", date:"2025"},
+  {cat:'other', tag:'analysis', label:'Preview', outlet:'The State News', title:"Tom Izzo and Dan Hurley coaching matchup headlines Sweet 16", url:"https://statenews.com/article/2026/03/tom-izzo-and-dan-hurley-coaching-matchup-headlines-sweet-16", date:"Mar 2026"},
+  {cat:'other', tag:'write', label:'News', outlet:'The State News', title:"MSU dodgeball wins fifth consecutive Michigan Dodgeball Cup", url:"https://statenews.com/article/2026/02/msu-dodgeball-wins-fifth-consecutive-michigan-dodgeball-cup", date:"Feb 2026"},
+  {cat:'other', tag:'write', label:'Feature', outlet:'The State News', title:"Women's club water polo team finds success in togetherness", url:"https://statenews.com/article/2026/03/women-s-club-water-polo-team-finds-success-in-togetherness", date:"Mar 2026"},
+  {cat:'other', tag:'write', label:'News', outlet:'The State News', title:"Baseball head coach Jake Boss Jr. signs contract extension at MSU", url:"https://statenews.com/article/2026/02/baseball-head-coach-jake-boss-jr-signs-contract-extension-at-msu", date:"Feb 2026"},
+  {cat:'other', tag:'write', label:'Game Story', outlet:'The State News', title:"Donovan shines in MSU baseball shutout win over Iowa", url:"https://statenews.com/article/2026/03/donovan-shines-in-msu-baseball-shutout-win-over-iowa", date:"Mar 2026"},
+  {cat:'other', tag:'write', label:'News', outlet:'The State News', title:"Jake Boss Jr. reaches 500 career wins in series victory over Iowa", url:"https://statenews.com/article/2026/03/jake-boss-jr-reaches-500-career-wins-in-series-victory-over-iowa", date:"Mar 2026"},
+  {cat:'other', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU baseball wins 18th-annual Crosstown Showdown", url:"https://statenews.com/article/2026/04/msu-baseball-wins-18th-annual-crosstown-showdown", date:"Apr 2026"},
+  {cat:'other', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU baseball avoids series sweep, snaps losing streak to rival Michigan", url:"https://statenews.com/article/2026/04/msu-baseball-avoids-series-sweep-snaps-losing-streak-to-rival-michigan", date:"Apr 2026"},
+  {cat:'other', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU baseball extends losing streak against Michigan to seven", url:"https://statenews.com/article/2026/04/msu-baseball-extends-losing-streak-against-michigan-to-seven", date:"Apr 2026"},
+  {cat:'other', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU drops second straight dual against Rutgers", url:"https://statenews.com/article/2026/02/msu-drops-second-straight-dual-against-rutgers", date:"Feb 2026"},
+  {cat:'other', tag:'write', label:'Game Story', outlet:'The State News', title:"No. 8 Iowa dominates as Michigan State wrestling struggles at home", url:"https://statenews.com/article/2026/02/no-8-iowa-dominates-as-michigan-state-struggles-at-home", date:"Feb 2026"},
+  {cat:'other', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU wrestling earns first Big Ten win against Northwestern", url:"https://statenews.com/article/2026/02/msu-wrestling-earns-first-big-ten-win-against-northwestern", date:"Feb 2026"},
+  {cat:'other', tag:'write', label:'Game Story', outlet:'The State News', title:"MSU wrestling drops third consecutive Big Ten dual to No. 11 Illinois", url:"https://statenews.com/article/2026/01/msu-wrestling-drops-third-consecutive-big-ten-dual-to-no-11-illinois", date:"Jan 2026"},
+  {cat:'other', tag:'analysis', label:'Column', outlet:'GameTime with Croix', title:"Denver Nuggets Load Up for Championship Window in the Offseason", url:"https://gametimewithcroix.weebly.com/denver-nuggets-load-up-for-championship-window-in-the-offseason/denver-nuggets-load-up-for-championship-window-in-the-offseason", date:"2026"},
+  {cat:'other', tag:'analysis', label:'Column', outlet:'GameTime with Croix', title:"Broncos Riding Out Successful Offseason", url:"https://gametimewithcroix.weebly.com/broncos-riding-out-successful-offseason/broncos-riding-out-successful-offseason", date:"2026"},
+
+  // WKAR PROFILES
+  {cat:'profile', tag:'write', label:'Profile', outlet:'WKAR', title:"Rockford brothers Jake and Josh Bascom capture state basketball title together", url:"https://www.wkar.org/wkar-news/2026-05-07/rockford-high-school-brothers-jake-and-josh-bascom-fulfill-dream-of-playing-together-capturing-state-basketball-title", date:"May 2026"},
+  {cat:'profile', tag:'write', label:'Profile', outlet:'WKAR', title:"Leadership and culture pave the way for Howell High School hockey success", url:"https://www.wkar.org/wkar-news/2026-04-13/leadership-and-culture-pave-the-way-for-howell-high-school-hockey-success", date:"Apr 2026"},
+  {cat:'profile', tag:'write', label:'Profile', outlet:'WKAR', title:"East Lansing High basketball star KJ Torbert excels on and off the court", url:"https://www.wkar.org/wkar-news/2026-02-25/east-lansing-high-basketball-star-kj-torbert-excels-on-and-off-the-court", date:"Feb 2026"},
+];
+
+const tagClass = {soccer:'', football:'football', other:'hoops', profile:'profile'};
+
+function render(filter){
+  const list = document.getElementById('archive-list');
+  list.innerHTML = '';
+  const filtered = filter === 'all' ? items : items.filter(i => i.cat === filter);
+  document.getElementById('count-label').textContent = filtered.length + (filter==='all' ? ' pieces total' : ' pieces');
+  filtered.forEach(i => {
+    const a = document.createElement('a');
+    a.className = 'row';
+    a.href = i.url;
+    a.target = '_blank';
+    a.innerHTML = `
+      <span class="row-tag ${tagClass[i.cat]}">${i.label}</span>
+      <span class="row-main">
+        <div class="row-title">${i.title}</div>
+        <div class="row-outlet">${i.outlet}</div>
+      </span>
+      <span class="row-date">${i.date}</span>
+    `;
+    list.appendChild(a);
+  });
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render(btn.dataset.cat);
+  });
+});
+
+render('all');
+</script>
+
+</body>
+</html>
